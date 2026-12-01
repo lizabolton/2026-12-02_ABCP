@@ -180,6 +180,33 @@
       box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.015), 0 10px 35px rgba(0, 0, 0, 0.65);
     }
 
+    /* APA 7 Hanging Indent & Scrollable Reference List */
+    .apa-reference {
+      padding-left: 2.25rem;
+      text-indent: -2.25rem;
+      user-select: text;
+    }
+
+    .custom-scroll {
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(103, 232, 249, 0.45) rgba(255, 255, 255, 0.05);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 9999px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(232, 121, 249, 0.55), rgba(34, 211, 238, 0.55));
+      border-radius: 9999px;
+    }
+
     @media (max-width: 768px) {
       .slide {
         padding: 1.5rem 1.25rem 4.25rem 1.25rem;
@@ -400,8 +427,49 @@
     </div>
   </section>
 
-  <!-- ==================== SLIDE 11: REFLECTION ==================== -->
+  <!-- ==================== SLIDE 11: LINKS TO LITERATURE ==================== -->
   <section class="slide" data-slide="11">
+    <div id="sparklesLiterature" class="sparkle-layer"></div>
+
+    <div class="w-full max-w-5xl h-full flex flex-col justify-center z-10 px-2 sm:px-6">
+      <div class="flex items-center gap-4 mb-6 sm:mb-8">
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight disco-title-glow">
+          Links to literature
+        </h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 via-fuchsia-500/40 to-transparent"></div>
+      </div>
+
+      <div class="space-y-6 text-left">
+        <div class="rounded-2xl bg-white/[0.035] border border-white/10 p-6 sm:p-8 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <div class="flex items-start gap-4">
+            <span class="mt-1.5 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-cyan-400 to-fuchsia-500 shrink-0 shadow-[0_0_12px_#22d3ee]"></span>
+            <div class="space-y-4">
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white">
+                Embodied cognition &amp; visuospatial processing
+              </h3>
+              <ul class="space-y-3 text-base sm:text-lg md:text-xl text-zinc-200 leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="text-cyan-400 font-bold mt-0.5">›</span>
+                  <span>
+                    Physical movement and gesture connect abstract mathematical representations (distributions, slopes, spread) to <strong class="text-white font-semibold">bodily spatial intuition</strong>.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-fuchsia-400 font-bold mt-0.5">›</span>
+                  <span>
+                    Enacting statistical shapes together supports <strong class="text-cyan-200 font-medium">visuospatial processing</strong> and reduces cognitive load when interpreting visual displays (Castro-Alonso et al., 2019).
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 12: REFLECTION ==================== -->
+  <section class="slide" data-slide="12">
     <div class="w-full max-w-5xl h-full flex flex-col justify-center z-10 px-2 sm:px-6">
       <div class="flex items-center gap-4 mb-6 sm:mb-8">
         <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight disco-title-glow">
@@ -466,8 +534,8 @@
     </div>
   </section>
 
-  <!-- ==================== SLIDE 12: THANK YOU! ==================== -->
-  <section class="slide" data-slide="12">
+  <!-- ==================== SLIDE 13: THANK YOU! ==================== -->
+  <section class="slide" data-slide="13">
     <div id="sparklesThankYou" class="sparkle-layer"></div>
 
     <div class="flex flex-col items-center justify-center text-center max-w-4xl w-full z-10">
@@ -488,12 +556,33 @@
     </div>
   </section>
 
+  <!-- ==================== SLIDE 14: REFERENCES (SCROLLABLE, APA 7) ==================== -->
+  <section class="slide" data-slide="14">
+    <div class="w-full max-w-5xl h-full flex flex-col justify-between z-10 px-2 sm:px-6 pt-2 pb-4">
+      <div class="flex items-center gap-4 mb-5 shrink-0">
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight disco-title-glow">
+          References
+        </h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-fuchsia-500/50 via-cyan-400/40 to-transparent"></div>
+      </div>
+
+      <!-- Scrollable APA 7 References Container -->
+      <div id="referencesScrollBox" class="custom-scroll flex-1 rounded-2xl bg-white/[0.035] border border-white/10 p-6 sm:p-8 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)] space-y-5 text-base sm:text-lg md:text-xl text-zinc-200 leading-relaxed">
+        <p class="apa-reference">
+          Castro-Alonso, J. C., Paas, F., &amp; Ginns, P. (2019). Embodied cognition, science education, and visuospatial processing. In J. C. Castro-Alonso (Ed.), <em>Visuospatial processing for education in health and natural sciences</em> (pp. 175–205). Springer. <a href="https://doi.org/10.1007/978-3-030-20969-8_7" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline decoration-cyan-400/40 hover:text-cyan-200 break-all">https://doi.org/10.1007/978-3-030-20969-8_7</a>
+        </p>
+      </div>
+
+      <div class="h-2 shrink-0"></div>
+    </div>
+  </section>
+
   <!-- ==================== NAVIGATION HUD ==================== -->
   <div class="fixed bottom-4 left-4 right-4 flex items-center justify-between z-30 pointer-events-none">
     <div class="pointer-events-auto flex items-center gap-3">
       <div class="hud-pill px-4 py-2 rounded-full text-xs sm:text-sm font-mono text-zinc-200 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-        <span id="slideCounter">1 / 12</span>
+        <span id="slideCounter">1 / 14</span>
       </div>
       <span class="hidden md:inline text-xs text-zinc-500">
         Use ← → or Spacebar
@@ -528,7 +617,7 @@
 
   <!-- Top Progress Bar -->
   <div class="fixed top-0 left-0 right-0 h-1 bg-white/5 z-30">
-    <div id="progressBar" class="h-full bg-gradient-to-r from-fuchsia-500 via-cyan-400 to-amber-300 transition-all duration-300" style="width: 8.33%;"></div>
+    <div id="progressBar" class="h-full bg-gradient-to-r from-fuchsia-500 via-cyan-400 to-amber-300 transition-all duration-300" style="width: 7.14%;"></div>
   </div>
 
   <script>
@@ -665,6 +754,7 @@
     populateHtmlSparkles('sparklesTDist', 20);
     populateHtmlSparkles('sparklesFDist', 26);
     populateHtmlSparkles('sparklesScatterIntro', 22);
+    populateHtmlSparkles('sparklesLiterature', 18);
     populateHtmlSparkles('sparklesThankYou', 32);
 
     /* =========================================================================
@@ -897,7 +987,6 @@
         pts.push({ px, py });
       }
 
-      // Soft under-curve glow fill
       const areaGrad = ctx.createLinearGradient(0, topY, 0, baseY);
       areaGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
       areaGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
@@ -909,7 +998,6 @@
       ctx.fillStyle = areaGrad;
       ctx.fill();
 
-      // Crisp glowing white curve (no axes)
       ctx.save();
       ctx.beginPath();
       pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.px, p.py) : ctx.lineTo(p.px, p.py)));
@@ -942,7 +1030,6 @@
       const xMax = 5.2;
       const steps = 280;
 
-      // Smoothly oscillate degrees of freedom between df = 1 and df = 30
       const cycle = 0.5 - 0.5 * Math.cos(time * 0.9);
       const currentDf = 1 + Math.pow(cycle, 1.8) * 29;
 
@@ -977,385 +1064,9 @@
       ctx.fill();
       ctx.restore();
 
-      // Ghost trails for discrete df snapshots (df = 1, 2, 5, 12)
+      // Ghost trails for discrete df snapshots
       [1, 2, 5, 12].forEach((dfSnap, idx) => {
         ctx.beginPath();
         for (let i = 0; i <= steps; i++) {
           const xVal = xMin + (i / steps) * (xMax - xMin);
-          const px = padX + (i / steps) * plotW;
-          const py = baseY - (tPdf(xVal, dfSnap) / maxY) * plotH;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.strokeStyle = `rgba(103, 232, 249, ${0.14 + idx * 0.04})`;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-      });
-
-      // Reference Normal curve (white)
-      ctx.save();
-      ctx.beginPath();
-      normalPts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.px, p.py) : ctx.lineTo(p.px, p.py)));
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.lineWidth = 3.5;
-      ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
-      ctx.shadowBlur = 12;
-      ctx.stroke();
-      ctx.restore();
-
-      // Animated active t-distribution curve (neon cyan-magenta gradient)
-      const tGrad = ctx.createLinearGradient(padX, 0, w - padX, 0);
-      tGrad.addColorStop(0, '#f472b6');
-      tGrad.addColorStop(0.28, '#22d3ee');
-      tGrad.addColorStop(0.5, '#67e8f9');
-      tGrad.addColorStop(0.72, '#22d3ee');
-      tGrad.addColorStop(1, '#f472b6');
-
-      ctx.save();
-      ctx.beginPath();
-      tPts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.px, p.py) : ctx.lineTo(p.px, p.py)));
-      ctx.strokeStyle = tGrad;
-      ctx.lineWidth = 4.5;
-      ctx.lineCap = 'round';
-      ctx.shadowColor = 'rgba(34, 211, 238, 0.85)';
-      ctx.shadowBlur = 18;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Slide 5: F-Distribution (white on black, right skew, no axes)
-    function drawFDistribution(time) {
-      const canvas = document.getElementById('canvasFDist');
-      const res = setupCanvas(canvas);
-      if (!res) return;
-      const { ctx, w, h } = res;
-      ctx.clearRect(0, 0, w, h);
-
-      const padX = w * 0.08;
-      const topY = h * 0.14;
-      const baseY = h * 0.86;
-      const plotW = w - padX * 2;
-      const plotH = baseY - topY;
-
-      const d1 = 6;
-      const d2 = 14;
-      const xMin = 0.001;
-      const xMax = 5.4;
-      const steps = 280;
-
-      // Peak occurs at ((d1 - 2) / d1) * (d2 / (d2 + 2))
-      const modeX = ((d1 - 2) / d1) * (d2 / (d2 + 2));
-      const maxY = fPdf(modeX, d1, d2);
-
-      const pts = [{ px: padX, py: baseY }];
-      for (let i = 1; i <= steps; i++) {
-        const xVal = xMin + (i / steps) * (xMax - xMin);
-        const yVal = fPdf(xVal, d1, d2);
-        const px = padX + (i / steps) * plotW;
-        const py = baseY - (yVal / maxY) * plotH;
-        pts.push({ px, py });
-      }
-
-      const areaGrad = ctx.createLinearGradient(padX, topY, w - padX, baseY);
-      areaGrad.addColorStop(0, 'rgba(255, 255, 255, 0.18)');
-      areaGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.06)');
-      areaGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
-      ctx.beginPath();
-      ctx.moveTo(pts[0].px, baseY);
-      pts.forEach(p => ctx.lineTo(p.px, p.py));
-      ctx.lineTo(pts[pts.length - 1].px, baseY);
-      ctx.closePath();
-      ctx.fillStyle = areaGrad;
-      ctx.fill();
-
-      ctx.save();
-      ctx.beginPath();
-      pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.px, p.py) : ctx.lineTo(p.px, p.py)));
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 4.5;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.shadowColor = 'rgba(255, 255, 255, 0.75)';
-      ctx.shadowBlur = 18 + 6 * Math.sin(time * 3 + 1);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    /* =========================================================================
-       7. DETERMINISTIC SCATTER DATASETS & RAINBOW SCATTER RENDERER
-       ========================================================================= */
-    function mulberry32(seed) {
-      return function () {
-        let t = (seed += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    function gaussianRand(rng) {
-      const u1 = Math.max(1e-6, rng());
-      const u2 = rng();
-      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-    }
-
-    function fitOLS(points) {
-      const n = points.length;
-      let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
-      points.forEach(p => {
-        sumX += p.x;
-        sumY += p.y;
-        sumXY += p.x * p.y;
-        sumXX += p.x * p.x;
-      });
-      const meanX = sumX / n;
-      const meanY = sumY / n;
-      const denom = sumXX - n * meanX * meanX;
-      const slope = Math.abs(denom) < 1e-8 ? 0 : (sumXY - n * meanX * meanY) / denom;
-      const intercept = meanY - slope * meanX;
-      return { slope, intercept };
-    }
-
-    function generateScatterData({ count = 42, slope = 0.7, intercept = 0.15, noise = 0.08, curved = false, seed = 101 }) {
-      const rng = mulberry32(seed);
-      const pts = [];
-      for (let i = 0; i < count; i++) {
-        const x = 0.07 + (i / (count - 1)) * 0.86 + (rng() - 0.5) * 0.025;
-        const xc = Math.min(0.95, Math.max(0.05, x));
-        let yBase;
-        if (curved) {
-          yBase = 0.16 + 0.76 * Math.sin((xc - 0.05) * Math.PI * 1.08);
-        } else {
-          yBase = intercept + slope * xc;
-        }
-        const y = Math.min(0.94, Math.max(0.06, yBase + gaussianRand(rng) * noise));
-        pts.push({ x: xc, y, phase: rng() * Math.PI * 2 });
-      }
-      return pts;
-    }
-
-    // Slide 7 datasets: Positive, Negative, No Association
-    const dataAssocPos = generateScatterData({ count: 40, slope: 0.76, intercept: 0.12, noise: 0.075, seed: 11 });
-    const lineAssocPos = fitOLS(dataAssocPos);
-
-    const dataAssocNeg = generateScatterData({ count: 40, slope: -0.76, intercept: 0.88, noise: 0.075, seed: 22 });
-    const lineAssocNeg = fitOLS(dataAssocNeg);
-
-    const dataAssocNone = generateScatterData({ count: 44, slope: 0.0, intercept: 0.5, noise: 0.21, seed: 33 });
-    const lineAssocNone = fitOLS(dataAssocNone);
-
-    // Slide 8 datasets: Linear vs Curved
-    const dataTrendLinear = generateScatterData({ count: 46, slope: 0.78, intercept: 0.11, noise: 0.065, seed: 44 });
-    const lineTrendLinear = fitOLS(dataTrendLinear);
-
-    const dataTrendCurved = generateScatterData({ count: 48, curved: true, noise: 0.055, seed: 55 });
-
-    // Slide 9 datasets: Low, Medium, High Scatter around the SAME line of best fit
-    const sharedSlope = 0.74;
-    const sharedIntercept = 0.13;
-    const dataVarLow = generateScatterData({ count: 44, slope: sharedSlope, intercept: sharedIntercept, noise: 0.026, seed: 66 });
-    const dataVarMed = generateScatterData({ count: 44, slope: sharedSlope, intercept: sharedIntercept, noise: 0.095, seed: 77 });
-    const dataVarHigh = generateScatterData({ count: 44, slope: sharedSlope, intercept: sharedIntercept, noise: 0.21, seed: 88 });
-
-    // Slide 10 dataset: Parallel 95% Prediction Interval containing middle 95% of points
-    const piSlope = 0.72;
-    const piIntercept = 0.14;
-    const piMargin = 0.155; // Equal margin of error up and down
-    const dataPredInterval = (() => {
-      const rng = mulberry32(99);
-      const count = 44;
-      const pts = [];
-      for (let i = 0; i < count; i++) {
-        const x = 0.07 + (i / (count - 1)) * 0.86;
-        const yLine = piIntercept + piSlope * x;
-        let offset;
-        if (i === 9) {
-          offset = piMargin + 0.055; // 1 outlier above (~2.3%)
-        } else if (i === 33) {
-          offset = -(piMargin + 0.055); // 1 outlier below (~2.3%) -> 42/44 = 95.5% inside
-        } else {
-          offset = (rng() * 2 - 1) * (piMargin * 0.88);
-        }
-        pts.push({ x, y: yLine + offset, phase: rng() * Math.PI * 2 });
-      }
-      return pts;
-    })();
-
-    function drawScatterPlot(canvasId, time, options) {
-      const canvas = document.getElementById(canvasId);
-      const res = setupCanvas(canvas);
-      if (!res) return;
-      const { ctx, w, h } = res;
-      ctx.clearRect(0, 0, w, h);
-
-      const pad = Math.min(w, h) * 0.11;
-      const left = pad;
-      const right = w - pad * 0.7;
-      const top = pad * 0.7;
-      const bottom = h - pad;
-      const plotW = right - left;
-      const plotH = bottom - top;
-
-      const toPxX = (x) => left + x * plotW;
-      const toPxY = (y) => bottom - y * plotH;
-
-      // Prediction interval band (Slide 10)
-      if (options.predictionInterval) {
-        const { slope, intercept, margin } = options.predictionInterval;
-        const x0 = 0.03;
-        const x1 = 0.97;
-        const y0Top = intercept + slope * x0 + margin;
-        const y1Top = intercept + slope * x1 + margin;
-        const y0Bot = intercept + slope * x0 - margin;
-        const y1Bot = intercept + slope * x1 - margin;
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(toPxX(x0), toPxY(y0Top));
-        ctx.lineTo(toPxX(x1), toPxY(y1Top));
-        ctx.lineTo(toPxX(x1), toPxY(y1Bot));
-        ctx.lineTo(toPxX(x0), toPxY(y0Bot));
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(34, 211, 238, 0.15)';
-        ctx.fill();
-
-        // Parallel upper and lower interval bounds
-        ctx.setLineDash([7, 6]);
-        ctx.strokeStyle = 'rgba(103, 232, 249, 0.85)';
-        ctx.lineWidth = 2.2;
-
-        ctx.beginPath();
-        ctx.moveTo(toPxX(x0), toPxY(y0Top));
-        ctx.lineTo(toPxX(x1), toPxY(y1Top));
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(toPxX(x0), toPxY(y0Bot));
-        ctx.lineTo(toPxX(x1), toPxY(y1Bot));
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Basic L-shaped axes (no ticks, no labels)
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = 'square';
-      ctx.beginPath();
-      ctx.moveTo(left, top);
-      ctx.lineTo(left, bottom);
-      ctx.lineTo(right, bottom);
-      ctx.stroke();
-      ctx.restore();
-
-      // Line or curve of best fit
-      if (options.curvedLine) {
-        ctx.save();
-        ctx.beginPath();
-        const steps = 80;
-        for (let i = 0; i <= steps; i++) {
-          const x = 0.04 + (i / steps) * 0.92;
-          const y = 0.16 + 0.76 * Math.sin((x - 0.05) * Math.PI * 1.08);
-          const px = toPxX(x);
-          const py = toPxY(y);
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-        ctx.lineWidth = 3.2;
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
-        ctx.shadowBlur = 10;
-        ctx.stroke();
-        ctx.restore();
-      } else if (options.line) {
-        const { slope, intercept } = options.line;
-        const x0 = 0.03;
-        const x1 = 0.97;
-        const y0 = Math.min(0.96, Math.max(0.04, intercept + slope * x0));
-        const y1 = Math.min(0.96, Math.max(0.04, intercept + slope * x1));
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(toPxX(x0), toPxY(y0));
-        ctx.lineTo(toPxX(x1), toPxY(y1));
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-        ctx.lineWidth = 3.2;
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
-        ctx.shadowBlur = 10;
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Rainbow-pulsing scatter points
-      const baseRadius = Math.max(4.2, Math.min(w, h) * 0.016);
-      options.points.forEach((pt, idx) => {
-        const px = toPxX(pt.x);
-        const py = toPxY(pt.y);
-        const pulse = 0.84 + 0.28 * Math.sin(time * 4.2 + pt.phase);
-        const hue = (idx * 17 + pt.x * 140 + time * 95) % 360;
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(px, py, baseRadius * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = `hsl(${hue}, 95%, 64%)`;
-        ctx.shadowColor = `hsla(${hue}, 100%, 60%, 0.85)`;
-        ctx.shadowBlur = 10;
-        ctx.fill();
-
-        // Bright white center core for disco shimmer
-        ctx.beginPath();
-        ctx.arc(px, py, baseRadius * pulse * 0.36, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        ctx.fill();
-        ctx.restore();
-      });
-    }
-
-    /* =========================================================================
-       8. MAIN ANIMATION LOOP
-       ========================================================================= */
-    function animate(nowMs) {
-      const time = nowMs * 0.001;
-
-      drawAmbientParticles(time);
-
-      if (currentSlide === 1) {
-        drawDiscoBall('discoBallSlide1', time, false);
-      } else if (currentSlide === 2) {
-        drawDiscoBall('discoBallWarmup', time, false);
-      } else if (currentSlide === 3) {
-        drawNormalDistribution(time);
-      } else if (currentSlide === 4) {
-        drawTDistribution(time);
-      } else if (currentSlide === 5) {
-        drawFDistribution(time);
-      } else if (currentSlide === 6) {
-        drawDiscoBall('discoBallScatterIntro', time, false);
-      } else if (currentSlide === 7) {
-        drawScatterPlot('scatterAssocPos', time, { points: dataAssocPos, line: lineAssocPos });
-        drawScatterPlot('scatterAssocNeg', time, { points: dataAssocNeg, line: lineAssocNeg });
-        drawScatterPlot('scatterAssocNone', time, { points: dataAssocNone, line: lineAssocNone });
-      } else if (currentSlide === 8) {
-        drawScatterPlot('scatterTrendLinear', time, { points: dataTrendLinear, line: lineTrendLinear });
-        drawScatterPlot('scatterTrendCurved', time, { points: dataTrendCurved, curvedLine: true });
-      } else if (currentSlide === 9) {
-        drawScatterPlot('scatterVarLow', time, { points: dataVarLow, line: { slope: sharedSlope, intercept: sharedIntercept } });
-        drawScatterPlot('scatterVarMed', time, { points: dataVarMed, line: { slope: sharedSlope, intercept: sharedIntercept } });
-        drawScatterPlot('scatterVarHigh', time, { points: dataVarHigh, line: { slope: sharedSlope, intercept: sharedIntercept } });
-      } else if (currentSlide === 10) {
-        drawScatterPlot('scatterPredInterval', time, {
-          points: dataPredInterval,
-          line: { slope: piSlope, intercept: piIntercept },
-          predictionInterval: { slope: piSlope, intercept: piIntercept, margin: piMargin }
-        });
-      } else if (currentSlide === 12) {
-        drawDiscoBall('discoBallThankYou', time, true);
-      }
-
-      requestAnimationFrame(animate);
-    }
-
-    requestAnimationFrame(animate);
-  </script>
-</body>
-</html>
+          const px = padX + (i
