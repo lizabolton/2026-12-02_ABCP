@@ -113,6 +113,34 @@
       100% { transform: rotate(-12deg); }
     }
 
+    /* Clapping Hands Animation */
+    .clap-hands {
+      display: inline-block;
+      animation: discoClap 0.85s ease-in-out infinite;
+      filter: drop-shadow(0 0 28px rgba(240, 171, 252, 0.45)) drop-shadow(0 0 48px rgba(34, 211, 238, 0.3));
+    }
+
+    .clap-hands-side {
+      display: inline-block;
+      animation: discoClap 0.85s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(103, 232, 249, 0.35));
+    }
+
+    @keyframes discoClap {
+      0%, 100% {
+        transform: scale(1) rotate(-6deg);
+      }
+      35% {
+        transform: scale(1.18) rotate(8deg);
+      }
+      50% {
+        transform: scale(0.95) rotate(-3deg);
+      }
+      70% {
+        transform: scale(1.12) rotate(5deg);
+      }
+    }
+
     /* HTML Sparkle Bursts */
     .sparkle-layer {
       position: absolute;
@@ -427,8 +455,25 @@
     </div>
   </section>
 
-  <!-- ==================== SLIDE 11: LINKS TO LITERATURE ==================== -->
+  <!-- ==================== SLIDE 11: ROUND OF APPLAUSE ==================== -->
   <section class="slide" data-slide="11">
+    <div id="sparklesApplause" class="sparkle-layer"></div>
+
+    <div class="flex flex-col items-center justify-center text-center max-w-4xl w-full z-10">
+      <div class="flex items-center justify-center gap-6 sm:gap-10 mb-8" aria-label="Clapping hands">
+        <span class="clap-hands-side text-5xl sm:text-6xl md:text-7xl select-none" style="animation-delay: 0.2s;">👏</span>
+        <span class="clap-hands text-7xl sm:text-8xl md:text-9xl select-none">👏</span>
+        <span class="clap-hands-side text-5xl sm:text-6xl md:text-7xl select-none" style="animation-delay: 0.4s;">👏</span>
+      </div>
+
+      <h2 class="font-display text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight disco-title-glow leading-tight">
+        Round of applause!
+      </h2>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 12: LINKS TO LITERATURE ==================== -->
+  <section class="slide" data-slide="12">
     <div id="sparklesLiterature" class="sparkle-layer"></div>
 
     <div class="w-full max-w-5xl h-full flex flex-col justify-center z-10 px-2 sm:px-6">
@@ -473,36 +518,36 @@
     </div>
   </section>
 
-  <!-- ==================== SLIDE 12: REFLECTION ==================== -->
-  <section class="slide" data-slide="12">
+  <!-- ==================== SLIDE 13: REFLECTION ==================== -->
+  <section class="slide" data-slide="13">
     <div class="w-full max-w-5xl h-full flex flex-col justify-center z-10 px-2 sm:px-6">
-      <div class="flex items-center gap-4 mb-6 sm:mb-8">
-        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight disco-title-glow">
+      <div class="flex items-center gap-4 mb-4 sm:mb-5">
+        <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight disco-title-glow">
           Reflection
         </h2>
         <div class="h-px flex-1 bg-gradient-to-r from-fuchsia-500/50 via-cyan-400/40 to-transparent"></div>
       </div>
 
-      <div class="space-y-6 sm:space-y-8 text-left">
+      <div class="space-y-3.5 sm:space-y-4 text-left">
         <!-- Main Bullet 1 -->
-        <div class="rounded-2xl bg-white/[0.035] border border-white/10 p-5 sm:p-7 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-          <div class="flex items-start gap-3.5">
-            <span class="mt-1.5 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-fuchsia-500 to-cyan-400 shrink-0 shadow-[0_0_12px_#e879f9]"></span>
+        <div class="rounded-2xl bg-white/[0.035] border border-white/10 p-4 sm:p-5 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <div class="flex items-start gap-3">
+            <span class="mt-1.5 w-3 h-3 rounded-full bg-gradient-to-tr from-fuchsia-500 to-cyan-400 shrink-0 shadow-[0_0_12px_#e879f9]"></span>
             <div>
-              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">
+              <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2">
                 Movement for every body…
               </h3>
-              <ul class="space-y-2.5 text-base sm:text-lg md:text-xl text-zinc-200 leading-relaxed">
-                <li class="flex items-start gap-3">
-                  <span class="text-cyan-400 font-bold mt-0.5">›</span>
+              <ul class="space-y-1.5 text-sm sm:text-base md:text-lg text-zinc-200 leading-snug">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 font-bold">›</span>
                   <span>
-                    <strong class="text-white font-semibold">Seated or standing</strong> — consider visible differences like wheelchair use, but also be aware of invisible disabilities, like <strong class="text-cyan-200 font-medium">POTS</strong>, that can make standing up suddenly a problem.
+                    <strong class="text-white font-semibold">Seated or standing</strong> — consider visible differences like wheelchair use, but also be aware of invisible disabilities, like <strong class="text-cyan-200 font-medium">POTS</strong>, that can make standing up suddenly a challenge
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="text-cyan-400 font-bold mt-0.5">›</span>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 font-bold">›</span>
                   <span>
-                    Use <strong class="text-fuchsia-300 font-medium">language of invitation</strong>, listening to your body, and doing what feels good.
+                    Use <strong class="text-fuchsia-300 font-medium">language of invitation</strong>, and focus on listening to your body, and doing what feels good.
                   </span>
                 </li>
               </ul>
@@ -511,24 +556,44 @@
         </div>
 
         <!-- Main Bullet 2 -->
-        <div class="rounded-2xl bg-white/[0.035] border border-white/10 p-5 sm:p-7 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-          <div class="flex items-start gap-3.5">
-            <span class="mt-1.5 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-amber-300 to-pink-500 shrink-0 shadow-[0_0_12px_#fb7185]"></span>
+        <div class="rounded-2xl bg-white/[0.035] border border-white/10 p-4 sm:p-5 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <div class="flex items-start gap-3">
+            <span class="mt-1.5 w-3 h-3 rounded-full bg-gradient-to-tr from-amber-300 to-pink-500 shrink-0 shadow-[0_0_12px_#fb7185]"></span>
             <div>
-              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">
-                But not every body will dig it…
+              <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2">
+                …But not everybody will dig it
               </h3>
-              <ul class="space-y-2.5 text-base sm:text-lg md:text-xl text-zinc-200 leading-relaxed">
-                <li class="flex items-start gap-3">
-                  <span class="text-fuchsia-400 font-bold mt-0.5">›</span>
+              <ul class="space-y-1.5 text-sm sm:text-base md:text-lg text-zinc-200 leading-snug">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-fuchsia-400 font-bold">›</span>
                   <span>
-                    I've done the same activity with the same class in two different streams and had wildly different responses.
+                    I've done the same activity in STATS 101/108 in two different streams and had wildly different responses.
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="text-fuchsia-400 font-bold mt-0.5">›</span>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-fuchsia-400 font-bold">›</span>
                   <span>
-                    Being okay that sometimes it's a hit and sometimes it is a miss — and <em class="text-amber-200">it's only the 3rd weirdest thing I've done in a semester</em> is probably helpful.
+                    I'm getting better at being okay that sometimes it's a hit and sometimes it is a miss — and knowing <em class="text-amber-200">it's usually only the 3rd weirdest thing I've done in a semester</em> is helpful.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Bullet 3: Reading, hearing, doing -->
+        <div class="rounded-2xl bg-white/[0.035] border border-white/10 p-4 sm:p-5 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <div class="flex items-start gap-3">
+            <span class="mt-1.5 w-3 h-3 rounded-full bg-gradient-to-tr from-cyan-400 to-purple-500 shrink-0 shadow-[0_0_12px_#22d3ee]"></span>
+            <div>
+              <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2">
+                Reading, hearing, doing
+              </h3>
+              <ul class="space-y-1.5 text-sm sm:text-base md:text-lg text-zinc-200 leading-snug">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 font-bold">›</span>
+                  <span>
+                    In class, I would also try to make sure the terms are also displayed on the slides, so that students are getting a visual prompt from both the slides and my movement, as well as hearing me say the terms while also being able to read them.
                   </span>
                 </li>
               </ul>
@@ -539,8 +604,8 @@
     </div>
   </section>
 
-  <!-- ==================== SLIDE 13: THANK YOU! ==================== -->
-  <section class="slide" data-slide="13">
+  <!-- ==================== SLIDE 14: THANK YOU! ==================== -->
+  <section class="slide" data-slide="14">
     <div id="sparklesThankYou" class="sparkle-layer"></div>
 
     <div class="flex flex-col items-center justify-center text-center max-w-4xl w-full z-10">
@@ -561,8 +626,8 @@
     </div>
   </section>
 
-  <!-- ==================== SLIDE 14: REFERENCES (SCROLLABLE, APA 7) ==================== -->
-  <section class="slide" data-slide="14">
+  <!-- ==================== SLIDE 15: REFERENCES (SCROLLABLE, APA 7) ==================== -->
+  <section class="slide" data-slide="15">
     <div class="w-full max-w-5xl h-full flex flex-col justify-between z-10 px-2 sm:px-6 pt-2 pb-4">
       <div class="flex items-center gap-4 mb-5 shrink-0">
         <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight disco-title-glow">
@@ -599,7 +664,7 @@
     <div class="pointer-events-auto flex items-center gap-3">
       <div class="hud-pill px-4 py-2 rounded-full text-xs sm:text-sm font-mono text-zinc-200 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-        <span id="slideCounter">1 / 14</span>
+        <span id="slideCounter">1 / 15</span>
       </div>
       <span class="hidden md:inline text-xs text-zinc-500">
         Use ← → or Spacebar
@@ -634,7 +699,7 @@
 
   <!-- Top Progress Bar -->
   <div class="fixed top-0 left-0 right-0 h-1 bg-white/5 z-30">
-    <div id="progressBar" class="h-full bg-gradient-to-r from-fuchsia-500 via-cyan-400 to-amber-300 transition-all duration-300" style="width: 7.14%;"></div>
+    <div id="progressBar" class="h-full bg-gradient-to-r from-fuchsia-500 via-cyan-400 to-amber-300 transition-all duration-300" style="width: 6.67%;"></div>
   </div>
 
   <script>
@@ -771,6 +836,7 @@
     populateHtmlSparkles('sparklesTDist', 20);
     populateHtmlSparkles('sparklesFDist', 26);
     populateHtmlSparkles('sparklesScatterIntro', 22);
+    populateHtmlSparkles('sparklesApplause', 32);
     populateHtmlSparkles('sparklesLiterature', 18);
     populateHtmlSparkles('sparklesThankYou', 32);
 
@@ -1460,7 +1526,7 @@
           line: { slope: piSlope, intercept: piIntercept },
           predictionInterval: { slope: piSlope, intercept: piIntercept, margin: piMargin }
         });
-      } else if (currentSlide === 13) {
+      } else if (currentSlide === 14) {
         drawDiscoBall('discoBallThankYou', time, true);
       }
 
