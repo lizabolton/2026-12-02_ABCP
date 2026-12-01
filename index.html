@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistics Dance Party — Liza Bolton</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050508;
+      --neon-pink: #ff2a85;
+      --neon-cyan: #00f5d4;
+      --neon-purple: #9b5de5;
+      --neon-gold: #fee440;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* Disco Title Glow */
+    .disco-title-glow {
+      background: linear-gradient(120deg, #ffffff 0%, #f0abfc 35%, #67e8f9 65%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s linear infinite;
+      filter: drop-shadow(0 0 24px rgba(192, 132, 252, 0.35));
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Slide Transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.985);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.45s;
+      z-index: 10;
+      padding: 2.5rem 3.5rem 4.5rem 3.5rem;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    /* Ambient Spotlight Cones */
+    .spotlight-beam {
+      position: absolute;
+      top: -15%;
+      width: 45vw;
+      height: 130vh;
+      pointer-events: none;
+      transform-origin: top center;
+      filter: blur(45px);
+      opacity: 0.16;
+      mix-blend-mode: screen;
+    }
+
+    .beam-left {
+      left: 5%;
+      background: conic-gradient(from 165deg at 50% 0%, transparent 0deg, #a855f7 18deg, #ec4899 30deg, transparent 48deg);
+      animation: swayLeft 9s ease-in-out infinite alternate;
+    }
+
+    .beam-right {
+      right: 5%;
+      background: conic-gradient(from 165deg at 50% 0%, transparent 0deg, #06b6d4 18deg, #3b82f6 30deg, transparent 48deg);
+      animation: swayRight 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes swayLeft {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(12deg); }
+    }
+
+    @keyframes swayRight {
+      0% { transform: rotate(16deg); }
+      100% { transform: rotate(-12deg); }
+    }
+
+    /* HTML Sparkle Bursts */
+    .sparkle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .sparkle-star {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(0);
+      animation: flashBurst var(--dur, 2.4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .sparkle-star svg {
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 18px var(--glow, #67e8f9));
+    }
+
+    @keyframes flashBurst {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+        opacity: 0;
+      }
+      18% {
+        transform: translate(-50%, -50%) scale(1.15) rotate(25deg);
+        opacity: 1;
+      }
+      35% {
+        transform: translate(-50%, -50%) scale(0.75) rotate(45deg);
+        opacity: 0.85;
+      }
+      55% {
+        transform: translate(-50%, -50%) scale(0) rotate(70deg);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle glass pill controls */
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+    }
+
+    .hud-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .hud-pill:active {
+      transform: translateY(0);
+    }
+
+    /* Plot panel frame */
+    .plot-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.25rem;
+      box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.015), 0 10px 35px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        padding: 1.5rem 1.25rem 4.25rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Disco Spotlights -->
+  <div class="spotlight-beam beam-left"></div>
+  <div class="spotlight-beam beam-right"></div>
+
+  <!-- Global Subtle Ambient Sparkle Canvas -->
+  <canvas id="ambientSparkleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- ==================== SLIDE 1: TITLE SLIDE ==================== -->
+  <section class="slide active" data-slide="1">
+    <div class="flex flex-col items-center justify-center text-center max-w-5xl w-full z-10">
+      <!-- Animated Disco Ball Canvas -->
+      <div class="relative w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 mb-4 flex items-center justify-center">
+        <canvas id="discoBallSlide1" class="w-full h-full"></canvas>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight disco-title-glow mb-6 leading-tight">
+        Statistics Dance Party
+      </h1>
+
+      <div class="space-y-2 text-base sm:text-xl md:text-2xl text-zinc-200 font-light tracking-wide">
+        <p class="font-medium text-white">
+          Liza Bolton <span class="mx-2 text-fuchsia-400">•</span> <span class="text-cyan-300">Waipapa Taumata Rau</span>
+        </p>
+        <p class="text-sm sm:text-lg text-zinc-400 font-mono">2026-12-02</p>
+        <p class="pt-3 text-sm sm:text-lg md:text-xl text-zinc-300 italic max-w-2xl mx-auto">
+          <span class="text-fuchsia-300 not-italic font-medium">Engaging with arts-based creative practices in science</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 1.5: HEADING SLIDE ==================== -->
+  <section class="slide" data-slide="5">
+    <div id="sparklesSlide5" class="sparkle-layer"></div>
+
+    <div class="flex flex-col items-center justify-center text-center max-w-5xl w-full z-10">
+      <div class="relative w-36 h-36 sm:w-48 sm:h-48 mb-6 flex items-center justify-center">
+        <canvas id="discoBallSlide5" class="w-full h-full"></canvas>
+      </div>
+
+      <span class="uppercase tracking-[0.35em] text-xs sm:text-sm text-cyan-300 font-semibold mb-3">
+        Part One • Warm Up
+      </span>
+
+      <h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight disco-title-glow leading-tight">
+        Distribution stretches
+      </h2>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: NORMAL DISTRIBUTION ==================== -->
+  <section class="slide" data-slide="2">
+    <!-- Dedicated Light Flash Sparkles Layer -->
+    <div id="sparklesSlide2" class="sparkle-layer"></div>
+
+    <div class="w-full max-w-6xl h-full flex flex-col items-center justify-between z-10">
+      <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.25)] pt-2">
+        Normal distribution
+      </h2>
+
+      <div class="relative w-full flex-1 flex items-center justify-center my-2">
+        <canvas id="canvasNormal" class="w-full h-full max-h-[68vh]"></canvas>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: t-DISTRIBUTION ==================== -->
+  <section class="slide" data-slide="3">
+    <div id="sparklesSlide3" class="sparkle-layer"></div>
+
+    <div class="w-full max-w-6xl h-full flex flex-col items-center justify-between z-10">
+      <div class="text-center pt-2">
+        <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.25)]">
+          t-distribution
+        </h2>
+        <!-- Subtle live indicator of degrees of freedom & tail comparison -->
+        <div class="mt-3 inline-flex items-center gap-4 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm tracking-wider uppercase text-zinc-300">
+          <span class="flex items-center gap-2">
+            <span class="w-3 h-0.5 bg-white inline-block shadow-[0_0_8px_#fff]"></span> Normal
+          </span>
+          <span class="text-zinc-600">|</span>
+          <span class="flex items-center gap-2 font-mono text-cyan-300" id="tDfIndicator">
+            <span class="w-3 h-0.5 bg-cyan-400 inline-block shadow-[0_0_8px_#22d3ee]"></span> t (df = 1.0)
+          </span>
+        </div>
+      </div>
+
+      <div class="relative w-full flex-1 flex items-center justify-center my-2">
+        <canvas id="canvasTDist" class="w-full h-full max-h-[65vh]"></canvas>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: F-DISTRIBUTION ==================== -->
+  <section class="slide" data-slide="4">
+    <div id="sparklesSlide4" class="sparkle-layer"></div>
+
+    <div class="w-full max-w-6xl h-full flex flex-col items-center justify-between z-10">
+      <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.25)] pt-2">
+        F-distribution
+      </h2>
+
+      <div class="relative w-full flex-1 flex items-center justify-center my-2">
+        <canvas id="canvasFDist" class="w-full h-full max-h-[68vh]"></canvas>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: HEADING SLIDE ==================== -->
+  <section class="slide" data-slide="5">
+    <div id="sparklesSlide5" class="sparkle-layer"></div>
+
+    <div class="flex flex-col items-center justify-center text-center max-w-5xl w-full z-10">
+      <div class="relative w-36 h-36 sm:w-48 sm:h-48 mb-6 flex items-center justify-center">
+        <canvas id="discoBallSlide5" class="w-full h-full"></canvas>
+      </div>
+
+      <span class="uppercase tracking-[0.35em] text-xs sm:text-sm text-cyan-300 font-semibold mb-3">
+        Part Two • On the Dance Floor
+      </span>
+
+      <h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight disco-title-glow leading-tight">
+        Features of a scatter plot
+      </h2>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: ASSOCIATION ==================== -->
+  <section class="slide" data-slide="6">
+    <div class="w-full max-w-6xl h-full flex flex-col items-center justify-between z-10">
+      <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white pt-2">
+        Association
+      </h2>
+
+      <div class="w-full flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 my-6 items-center">
+        <div class="plot-card w-full h-full min-h-[200px] max-h-[54vh] p-4 flex items-center justify-center">
+          <canvas id="scatterAssocPos" class="w-full h-full"></canvas>
+        </div>
+        <div class="plot-card w-full h-full min-h-[200px] max-h-[54vh] p-4 flex items-center justify-center">
+          <canvas id="scatterAssocNeg" class="w-full h-full"></canvas>
+        </div>
+        <div class="plot-card w-full h-full min-h-[200px] max-h-[54vh] p-4 flex items-center justify-center">
+          <canvas id="scatterAssocNone" class="w-full h-full"></canvas>
+        </div>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: PATTERN OR TREND ==================== -->
+  <section class="slide" data-slide="7">
+    <div class="w-full max-w-6xl h-full flex flex-col items-center justify-between z-10">
+      <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white pt-2">
+        Pattern or trend
+      </h2>
+
+      <div class="w-full flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 my-6 items-center max-w-5xl">
+        <div class="plot-card w-full h-full min-h-[220px] max-h-[56vh] p-5 flex items-center justify-center">
+          <canvas id="scatterTrendLinear" class="w-full h-full"></canvas>
+        </div>
+        <div class="plot-card w-full h-full min-h-[220px] max-h-[56vh] p-5 flex items-center justify-center">
+          <canvas id="scatterTrendCurved" class="w-full h-full"></canvas>
+        </div>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: SCATTER AND VARIATION ==================== -->
+  <section class="slide" data-slide="8">
+    <div class="w-full max-w-6xl h-full flex flex-col items-center justify-between z-10">
+      <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white pt-2">
+        Scatter and variation
+      </h2>
+
+      <div class="w-full flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 my-6 items-center">
+        <div class="plot-card w-full h-full min-h-[200px] max-h-[54vh] p-4 flex items-center justify-center">
+          <canvas id="scatterVarLow" class="w-full h-full"></canvas>
+        </div>
+        <div class="plot-card w-full h-full min-h-[200px] max-h-[54vh] p-4 flex items-center justify-center">
+          <canvas id="scatterVarMed" class="w-full h-full"></canvas>
+        </div>
+        <div class="plot-card w-full h-full min-h-[200px] max-h-[54vh] p-4 flex items-center justify-center">
+          <canvas id="scatterVarHigh" class="w-full h-full"></canvas>
+        </div>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: PREDICTION INTERVALS ==================== -->
+  <section class="slide" data-slide="9">
+    <div class="w-full max-w-5xl h-full flex flex-col items-center justify-between z-10">
+      <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white pt-2">
+        Prediction intervals
+      </h2>
+
+      <div class="plot-card w-full max-w-3xl flex-1 my-6 p-6 flex items-center justify-center max-h-[62vh]">
+        <canvas id="scatterPredInterval" class="w-full h-full"></canvas>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: REFLECTION ==================== -->
+  <section class="slide" data-slide="10">
+    <div class="w-full max-w-5xl h-full flex flex-col justify-center z-10 px-2 sm:px-6">
+      <div class="flex items-center gap-4 mb-6 sm:mb-8">
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight disco-title-glow">
+          Reflection
+        </h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-fuchsia-500/50 via-cyan-400/40 to-transparent"></div>
+      </div>
+
+      <div class="space-y-6 sm:space-y-8 text-left">
+        <!-- Main Bullet 1 -->
+        <div class="rounded-2xl bg-white/[0.035] border border-white/10 p-5 sm:p-7 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <div class="flex items-start gap-3.5">
+            <span class="mt-1.5 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-fuchsia-500 to-cyan-400 shrink-0 shadow-[0_0_12px_#e879f9]"></span>
+            <div>
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">
+                Movement for every body…
+              </h3>
+              <ul class="space-y-2.5 text-base sm:text-lg md:text-xl text-zinc-200 leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="text-cyan-400 font-bold mt-0.5">›</span>
+                  <span>
+                    <strong class="text-white font-semibold">Seated or standing</strong> — consider visible differences like wheelchair use, but also be aware of invisible disabilities, like <strong class="text-cyan-200 font-medium">POTS</strong>, that can make standing up suddenly a problem.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-cyan-400 font-bold mt-0.5">›</span>
+                  <span>
+                    Use <strong class="text-fuchsia-300 font-medium">language of invitation</strong>, listening to your body, and doing what feels good.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Bullet 2 -->
+        <div class="rounded-2xl bg-white/[0.035] border border-white/10 p-5 sm:p-7 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <div class="flex items-start gap-3.5">
+            <span class="mt-1.5 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-amber-300 to-pink-500 shrink-0 shadow-[0_0_12px_#fb7185]"></span>
+            <div>
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">
+                But not every body will dig it…
+              </h3>
+              <ul class="space-y-2.5 text-base sm:text-lg md:text-xl text-zinc-200 leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="text-fuchsia-400 font-bold mt-0.5">›</span>
+                  <span>
+                    I've done the same activity with the same class in two different streams and had wildly different responses.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-fuchsia-400 font-bold mt-0.5">›</span>
+                  <span>
+                    Being okay that sometimes it's a hit and sometimes it is a miss — and <em class="text-amber-200">it's only the 3rd weirdest thing I've done in a semester</em> is probably helpful.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 11: THANK YOU! ==================== -->
+  <section class="slide" data-slide="11">
+    <div id="sparklesSlide11" class="sparkle-layer"></div>
+
+    <div class="flex flex-col items-center justify-center text-center max-w-4xl w-full z-10">
+      <div class="relative w-44 h-44 sm:w-56 sm:h-56 mb-6 flex items-center justify-center">
+        <canvas id="discoBallSlide11" class="w-full h-full"></canvas>
+      </div>
+
+      <h2 class="font-display text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight disco-title-glow mb-6">
+        Thank you!
+      </h2>
+
+      <p class="text-xl sm:text-2xl md:text-3xl text-zinc-200 font-light leading-relaxed max-w-2xl">
+        Wishing you a <span class="text-cyan-300 font-medium">groovy summer</span>, full of
+        <span class="text-fuchsia-300 font-medium">rest</span>,
+        <span class="text-purple-300 font-medium">relaxation</span> and
+        <span class="text-amber-300 font-medium">creativity</span>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== NAVIGATION HUD ==================== -->
+  <div class="fixed bottom-4 left-4 right-4 flex items-center justify-between z-30 pointer-events-none">
+    <!-- Slide Counter & Keyboard Hint -->
+    <div class="pointer-events-auto flex items-center gap-3">
+      <div class="hud-pill px-4 py-2 rounded-full text-xs sm:text-sm font-mono text-zinc-200 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span id="slideCounter">1 / 11</span>
+      </div>
+      <span class="hidden md:inline text-xs text-zinc-500">
+        Use ← → or Spacebar
+      </span>
+    </div>
+
+    <!-- Prev / Next / Fullscreen Controls -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="prevBtn" aria-label="Previous Slide" class="hud-pill px-3.5 py-2 rounded-full text-sm text-white flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span class="hidden sm:inline">Prev</span>
+      </button>
+
+      <button id="nextBtn" aria-label="Next Slide" class="hud-pill px-3.5 py-2 rounded-full text-sm text-white flex items-center gap-1.5 cursor-pointer">
+        <span class="hidden sm:inline">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <button id="fullscreenBtn" aria-label="Toggle Fullscreen" title="Toggle Fullscreen (F)" class="hud-pill p-2.5 rounded-full text-white cursor-pointer ml-1">
+        <svg id="fsIconEnter" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+        <svg id="fsIconExit" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-white/5 z-30">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-fuchsia-500 via-cyan-400 to-amber-300 transition-all duration-300" style="width: 9.09%;"></div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * STATISTICS DANCE PARTY — INTERACTIVE SLIDE DECK ENGINE
+     * ============================================================================
+     */
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+
+    const slideCounterEl = document.getElementById('slideCounter');
+    const progressBarEl = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fsIconEnter = document.getElementById('fsIconEnter');
+    const fsIconExit = document.getElementById('fsIconExit');
+
+    function goToSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+      currentSlide = index;
+
+      slides.forEach((slide, idx) => {
+        if (idx + 1 === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      slideCounterEl.textContent = `${currentSlide} / ${totalSlides}`;
+      progressBarEl.style.width = `${(currentSlide / totalSlides) * 100}%`;
+      resizeAllCanvases();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) goToSlide(currentSlide - 1);
+    }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // Keyboard Navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    // Touch Swipe Navigation
+    let touchStartX = 0;
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Fullscreen Toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = Boolean(document.fullscreenElement);
+      fsIconEnter.classList.toggle('hidden', isFs);
+      fsIconExit.classList.toggle('hidden', !isFs);
+      setTimeout(resizeAllCanvases, 100);
+    });
+
+    /**
+     * ============================================================================
+     * HTML LIGHT FLASH SPARKLES GENERATOR (Slides 2, 3, 4, 5, 11)
+     * ============================================================================
+     */
+    function populateHtmlSparkles(containerId, count = 24) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+
+      const glowColors = ['#ffffff', '#67e8f9', '#f0abfc', '#fde047', '#f472b6'];
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'sparkle-star';
+
+        // Keep sparkles mostly around edges/open areas so central curves shine clearly
+        let x = Math.random() * 94 + 3;
+        let y = Math.random() * 88 + 6;
+        if (x > 28 && x < 72 && y > 28 && y < 74) {
+          y = Math.random() < 0.5 ? Math.random() * 22 + 5 : Math.random() * 18 + 76;
+        }
+
+        const size = Math.floor(Math.random() * 20) + 14;
+        const dur = (Math.random() * 2.2 + 1.6).toFixed(2) + 's';
+        const delay = (Math.random() * 4.5).toFixed(2) + 's';
+        const glow = glowColors[i % glowColors.length];
+
+        star.style.left = `${x}%`;
+        star.style.top = `${y}%`;
+        star.style.setProperty('--dur', dur);
+        star.style.setProperty('--delay', delay);
+        star.style.setProperty('--glow', glow);
+
+        star.innerHTML = `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" fill="#ffffff"/>
+          </svg>
+        `;
+        container.appendChild(star);
+      }
+    }
+
+    populateHtmlSparkles('sparklesSlide2', 26);
+    populateHtmlSparkles('sparklesSlide3', 20);
+    populateHtmlSparkles('sparklesSlide4', 26);
+    populateHtmlSparkles('sparklesSlide5', 22);
+    populateHtmlSparkles('sparklesSlide11', 32);
+
+    /**
+     * ============================================================================
+     * CANVAS SIZING HELPER (High-DPI Responsive)
+     * ============================================================================
+     */
+    const allCanvasIds = [
+      'ambientSparkleCanvas',
+      'discoBallSlide1',
+      'canvasNormal',
+      'canvasTDist',
+      'canvasFDist',
+      'discoBallSlide5',
+      'scatterAssocPos',
+      'scatterAssocNeg',
+      'scatterAssocNone',
+      'scatterTrendLinear',
+      'scatterTrendCurved',
+      'scatterVarLow',
+      'scatterVarMed',
+      'scatterVarHigh',
+      'scatterPredInterval',
+      'discoBallSlide11'
+    ];
+
+    function setupCanvas(canvas) {
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(10, Math.floor(rect.width));
+      const h = Math.max(10, Math.floor(rect.height));
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function resizeAllCanvases() {
+      allCanvasIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) setupCanvas(el);
+      });
+    }
+
+    window.addEventListener('resize', resizeAllCanvases);
+
+    /**
+     * ============================================================================
+     * AMBIENT FLOATING DISCO DUST / SPARKLES (Background)
+     * ============================================================================
+     */
+    const ambientParticles = Array.from({ length: 55 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.8 + 0.5,
+      vx: (Math.random() - 0.5) * 0.00025,
+      vy: -Math.random() * 0.00035 - 0.0001,
+      phase: Math.random() * Math.PI * 2,
+      hue: [190, 290, 330, 50][Math.floor(Math.random() * 4)]
+    }));
+
+    function drawAmbientParticles(time) {
+      const canvas = document.getElementById('ambientSparkleCanvas');
+      const res = setupCanvas(canvas);
+      if (!res) return;
+      const { ctx, w, h } = res;
+      ctx.clearRect(0, 0, w, h);
+
+      ambientParticles.forEach(p => {
+        p.x = (p.x + p.vx + 1) % 1;
+        p.y = (p.y + p.vy + 1) % 1;
+        const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(time * 2.5 + p.phase));
+
+        ctx.beginPath();
+        ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 80%, ${twinkle * 0.45})`;
+        ctx.fill();
+      });
+    }
+
+    /**
+     * ============================================================================
+     * ANIMATED SPINNING 3D-PROJECTED MIRROR DISCO BALL
+     * ============================================================================
+     */
+    function drawDiscoBall(canvasId, time, celebratory = false) {
+      const canvas = document.getElementById(canvasId);
+      const res = setupCanvas(canvas);
+      if (!res) return;
+      const { ctx, w, h } = res;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2 + 6;
+      const radius = Math.min(w, h) * 0.36;
+
+      // Hanging string
+      const stringGrad = ctx.createLinearGradient(cx, 0, cx, cy - radius);
+      stringGrad.addColorStop(0, 'rgba(255,255,255,0.05)');
+      stringGrad.addColorStop(1, 'rgba(255,255,255,0.65)');
+      ctx.strokeStyle = stringGrad;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, cy - radius);
+      ctx.stroke();
+
+      // Rotating radial light beams behind the disco ball
+      const rayCount = celebratory ? 14 : 10;
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let i = 0; i < rayCount; i++) {
+        const angle = (i / rayCount) * Math.PI * 2 + time * (celebratory ? 0.55 : 0.35);
+        const rayLen = radius * (2.2 + 0.35 * Math.sin(time * 2 + i));
+        const spread = 0.11;
+        const hue = (i * (360 / rayCount) + time * 40) % 360;
+
+        const grad = ctx.createRadialGradient(0, 0, radius * 0.85, 0, 0, rayLen);
+        grad.addColorStop(0, `hsla(${hue}, 95%, 72%, 0.26)`);
+        grad.addColorStop(1, `hsla(${hue}, 95%, 60%, 0)`);
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, rayLen, angle - spread, angle + spread);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Outer atmospheric halo
+      const halo = ctx.createRadialGradient(cx, cy, radius * 0.7, cx, cy, radius * 1.45);
+      halo.addColorStop(0, 'rgba(232, 121, 249, 0.25)');
+      halo.addColorStop(0.5, 'rgba(34, 211, 238, 0.14)');
+      halo.addColorStop(1, 'rgba(5, 5, 8, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Base dark sphere
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.clip();
+
+      ctx.fillStyle = '#11121a';
+      ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+      // Render 3D latitude/longitude mirror tiles
+      const latBands = 14;
+      const lonTiles = 26;
+      const spinAngle = time * 0.75;
+
+      for (let latIdx = 0; latIdx < latBands; latIdx++) {
+        const theta1 = (latIdx / latBands) * Math.PI - Math.PI / 2;
+        const theta2 = ((latIdx + 1) / latBands) * Math.PI - Math.PI / 2;
+        const thetaMid = (theta1 + theta2) / 2;
+
+        // Fewer tiles near poles for realistic mirror facet sizes
+        const bandTiles = Math.max(8, Math.round(lonTiles * Math.cos(thetaMid)));
+
+        for (let lonIdx = 0; lonIdx < bandTiles; lonIdx++) {
+          const phi1 = (lonIdx / bandTiles) * Math.PI * 2 + spinAngle;
+          const phi2 = ((lonIdx + 1) / bandTiles) * Math.PI * 2 + spinAngle;
+          const phiMid = (phi1 + phi2) / 2;
+
+          // Front-facing check (z > 0)
+          const zMid = Math.cos(thetaMid) * Math.cos(phiMid);
+          if (zMid < -0.15) continue;
+
+          // Project 4 corners of spherical quad
+          const corners = [
+            [theta1, phi1],
+            [theta1, phi2],
+            [theta2, phi2],
+            [theta2, phi1]
+          ].map(([th, ph]) => ({
+            x: cx + radius * Math.cos(th) * Math.sin(ph),
+            y: cy + radius * Math.sin(th)
+          }));
+
+          // Specular reflections from multiple disco spotlights
+          const nx = Math.cos(thetaMid) * Math.sin(phiMid);
+          const ny = Math.sin(thetaMid);
+          const nz = Math.max(0, zMid);
+
+          // Light 1 (Top-left white/cyan key light)
+          const l1 = Math.max(0, -0.45 * nx - 0.55 * ny + 0.7 * nz);
+          // Light 2 (Right magenta/pink spotlight)
+          const l2 = Math.max(0, 0.65 * nx - 0.2 * ny + 0.65 * nz);
+          // Light 3 (Bottom-left gold/cyan bounce)
+          const l3 = Math.max(0, -0.3 * nx + 0.6 * ny + 0.6 * nz);
+
+          // Deterministic tile sparkle variation
+          const tileSeed = (latIdx * 31 + lonIdx * 17) % 19;
+          const glint = Math.pow(Math.max(l1, l2), 6) + (tileSeed === 0 ? 0.35 * Math.sin(time * 6 + latIdx) : 0);
+
+          const baseLum = 18 + l1 * 52 + l2 * 28 + glint * 45;
+          let tileColor;
+          if (glint > 0.72) {
+            tileColor = `hsl(0, 0%, ${Math.min(100, baseLum + 25)}%)`;
+          } else if (l2 > l1 * 0.95 && tileSeed % 3 === 0) {
+            tileColor = `hsl(315, 85%, ${Math.min(88, baseLum)}%)`;
+          } else if (l3 > 0.55 && tileSeed % 4 === 1) {
+            tileColor = `hsl(188, 90%, ${Math.min(88, baseLum)}%)`;
+          } else {
+            tileColor = `hsl(225, 18%, ${Math.min(92, baseLum)}%)`;
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(corners[0].x, corners[0].y);
+          ctx.lineTo(corners[1].x, corners[1].y);
+          ctx.lineTo(corners[2].x, corners[2].y);
+          ctx.lineTo(corners[3].x, corners[3].y);
+          ctx.closePath();
+
+          ctx.fillStyle = tileColor;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(5, 5, 10, 0.75)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+
+      // Spherical inner rim shadow for 3D depth
+      const rimGrad = ctx.createRadialGradient(
+        cx - radius * 0.25, cy - radius * 0.25, radius * 0.2,
+        cx, cy, radius
+      );
+      rimGrad.addColorStop(0, 'rgba(255,255,255,0.08)');
+      rimGrad.addColorStop(0.75, 'rgba(0,0,0,0.05)');
+      rimGrad.addColorStop(1, 'rgba(0,0,0,0.68)');
+      ctx.fillStyle = rimGrad;
+      ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+      ctx.restore();
+
+      // Glint flares on bright tiles
+      const flareAngles = [0.4, 2.1, 4.3];
+      flareAngles.forEach((fa, idx) => {
+        const ang = fa + time * 0.9;
+        const fx = cx + Math.cos(ang) * radius * 0.58;
+        const fy = cy + Math.sin(ang * 1.3) * radius * 0.45;
+        const pulse = 0.5 + 0.5 * Math.sin(time * 5 + idx * 2.1);
+        if (pulse > 0.45) {
+          drawStarFlare(ctx, fx, fy, 11 * pulse, '#ffffff');
+        }
+      });
+    }
+
+    function drawStarFlare(ctx, x, y, size, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.shadowColor = '#67e8f9';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.lineTo(size * 0.2, -size * 0.2);
+      ctx.lineTo(size, 0);
+      ctx.lineTo(size * 0.2, size * 0.2);
+      ctx.lineTo(0, size);
+      ctx.lineTo(-size * 0.2, size * 0.2);
+      ctx.lineTo(-size, 0);
+      ctx.lineTo(-size * 0.2, -size * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /**
+     * ============================================================================
+     * PROBABILITY DISTRIBUTIONS (Slides 2, 3, 4 — NO AXES)
+     * ============================================================================
+     */
+
+    // Standard Normal PDF
+    function normalPDF(x) {
+      return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+    }
+
+    // Lanczos approximation for log-Gamma
+    function logGamma(z) {
+      const c = [
+        76.18009172947146, -86.50532032941677, 24.01409824083091,
+        -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5
+      ];
+      let x = z;
+      let y = z;
+      let tmp = x + 5.5;
+      tmp -= (x + 0.5) * Math.log(tmp);
+      let ser = 1.000000000190015;
+      for (let j = 0; j < 6; j++) {
+        ser += c[j] / ++y;
+      }
+      return -tmp + Math.log(2.5066282746310005 * ser / x);
+    }
+
+    // Student's t-distribution PDF
+    function tPDF(x, df) {
+      const logCoeff = logGamma((df + 1) / 2) - 0.5 * Math.log(df * Math.PI) - logGamma(df / 2);
+      return Math.exp(logCoeff - ((df + 1) / 2) * Math.log(1 + (x * x) / df));
+    }
+
+    // Fisher-Snedecor F-distribution PDF
+    function fPDF(x, d1, d2) {
+      if (x <= 0) return 0;
+      const logNum = 0.5 * (d1 * Math.log(d1) + d2 * Math.log(d2)) + (0.5 * d1 - 1) * Math.log(x);
+      const logBeta = logGamma(d1 / 2) + logGamma(d2 / 2) - logGamma((d1 + d2) / 2);
+      const logDen = logBeta + 0.5 * (d1 + d2) * Math.log(d1 * x + d2);
+      return Math.exp(logNum - logDen);
+    }
+
+    // Slide 2: Crisp glowing white Normal Distribution (No axes)
+    function drawNormalSlide(time) {
+      const canvas = document.getElementById('canvasNormal');
+      const res = setupCanvas(canvas);
+      if (!res) return;
+      const { ctx, w, h } = res;
+      ctx.clearRect(0, 0, w, h);
+
+      const padX = w * 0.08;
+      const baseLineY = h * 0.80;
+      const curveMaxH = h * 0.62;
+      const xMin = -4.2;
+      const xMax = 4.2;
+      const peakY = normalPDF(0);
+
+      // Subtle under-curve luminescence
+      const fillGrad = ctx.createLinearGradient(0, baseLineY - curveMaxH, 0, baseLineY);
+      fillGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+      fillGrad.addColorStop(0.7, 'rgba(165, 243, 252, 0.05)');
+      fillGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+
+      ctx.beginPath();
+      const steps = 260;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const xVal = xMin + t * (xMax - xMin);
+        const yVal = normalPDF(xVal) / peakY;
+        const px = padX + t * (w - padX * 2);
+        const py = baseLineY - yVal * curveMaxH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+
+      // Fill area softly
+      ctx.save();
+      ctx.lineTo(w - padX, baseLineY);
+      ctx.lineTo(padX, baseLineY);
+      ctx.closePath();
+      ctx.fillStyle = fillGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Stroke crisp glowing white curve
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(3.5, Math.min(w, h) * 0.0085);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
+      ctx.shadowBlur = 18 + 6 * Math.sin(time * 3);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Slide 3: Animated t-distribution curves over Normal curve (Fatter tails!)
+    const tDfIndicator = document.getElementById('tDfIndicator');
+
+    function drawTDistSlide(time) {
+      const canvas = document.getElementById('canvasTDist');
+      const res = setupCanvas(canvas);
+      if (!res) return;
+      const { ctx, w, h } = res;
+      ctx.clearRect(0, 0, w, h);
+
+      const padX = w * 0.07;
+      const baseLineY = h * 0.80;
+      const curveMaxH = h * 0.62;
+      const xMin = -4.8;
+      const xMax = 4.8;
+      const peakNormal = normalPDF(0);
+      const steps = 280;
+
+      // 1. Draw static ghost trails of several t-distributions (df = 1, 2, 5)
+      const ghostDfs = [
+        { df: 1, color: 'rgba(244, 114, 182, 0.25)' },
+        { df: 2, color: 'rgba(192, 132, 252, 0.25)' },
+        { df: 5, color: 'rgba(56, 189, 248, 0.25)' }
+      ];
+
+      ghostDfs.forEach(({ df, color }) => {
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const xVal = xMin + t * (xMax - xMin);
+          const yVal = tPDF(xVal, df) / peakNormal;
+          const px = padX + t * (w - padX * 2);
+          const py = baseLineY - yVal * curveMaxH;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // 2. Draw the Reference White Normal Distribution Curve
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const xVal = xMin + t * (xMax - xMin);
+        const yVal = normalPDF(xVal) / peakNormal;
+        const px = padX + t * (w - padX * 2);
+        const py = baseLineY - yVal * curveMaxH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(3.5, Math.min(w, h) * 0.008);
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+      ctx.shadowBlur = 16;
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Smoothly morph df between 1 (very fat tails, lower peak) and 30 (approaching normal)
+      // Use ease-in-out oscillation dwelling slightly near small df so fatter tails are super clear
+      const cycle = 0.5 - 0.5 * Math.cos(time * 0.75); // 0 -> 1 -> 0
+      const warped = Math.pow(cycle, 1.85); // lingers longer at lower df
+      const currentDf = 1 + warped * 29;
+
+      if (tDfIndicator && currentSlide === 3) {
+        const displayDf = currentDf < 10 ? currentDf.toFixed(1) : Math.round(currentDf);
+        tDfIndicator.innerHTML = `<span class="w-3 h-0.5 bg-cyan-400 inline-block shadow-[0_0_8px_#22d3ee]"></span> t (df = ${displayDf})`;
+      }
+
+      // 4. Draw Animated t-distribution Curve on top
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const xVal = xMin + t * (xMax - xMin);
+        const yVal = tPDF(xVal, currentDf) / peakNormal;
+        const px = padX + t * (w - padX * 2);
+        const py = baseLineY - yVal * curveMaxH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+
+      // Translucent neon fill under animated t-curve
+      ctx.save();
+      ctx.lineTo(w - padX, baseLineY);
+      ctx.lineTo(padX, baseLineY);
+      ctx.closePath();
+      const tGrad = ctx.createLinearGradient(0, baseLineY - curveMaxH, 0, baseLineY);
+      tGrad.addColorStop(0, 'rgba(34, 211, 238, 0.22)');
+      tGrad.addColorStop(1, 'rgba(244, 114, 182, 0.04)');
+      ctx.fillStyle = tGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Glowing neon stroke for active t-curve
+      ctx.save();
+      const lineGrad = ctx.createLinearGradient(padX, 0, w - padX, 0);
+      lineGrad.addColorStop(0, '#ff2a85');
+      lineGrad.addColorStop(0.25, '#00f5d4');
+      lineGrad.addColorStop(0.5, '#38bdf8');
+      lineGrad.addColorStop(0.75, '#00f5d4');
+      lineGrad.addColorStop(1, '#ff2a85');
+
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = Math.max(4, Math.min(w, h) * 0.0095);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = '#00f5d4';
+      ctx.shadowBlur = 20;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Slide 4: Crisp white right-skewed F-distribution (No axes)
+    function drawFDistSlide(time) {
+      const canvas = document.getElementById('canvasFDist');
+      const res = setupCanvas(canvas);
+      if (!res) return;
+      const { ctx, w, h } = res;
+      ctx.clearRect(0, 0, w, h);
+
+      const padX = w * 0.08;
+      const baseLineY = h * 0.80;
+      const curveMaxH = h * 0.64;
+      const d1 = 6;
+      const d2 = 14;
+      const xMax = 5.4;
+
+      // Compute peak for normalization
+      let maxPdf = 0;
+      const steps = 320;
+      for (let i = 1; i <= steps; i++) {
+        const xv = (i / steps) * xMax;
+        maxPdf = Math.max(maxPdf, fPDF(xv, d1, d2));
+      }
+
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const xVal = t * xMax;
+        const yVal = fPDF(xVal, d1, d2) / maxPdf;
+        const px = padX + t * (w - padX * 2);
+        const py = baseLineY - yVal * curveMaxH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+
+      // Soft right-skewed glow fill
+      const fGrad = ctx.createLinearGradient(padX, 0, w - padX, 0);
+      fGrad.addColorStop(0, 'rgba(255, 255, 255, 0.20)');
+      fGrad.addColorStop(0.35, 'rgba(240, 171, 252, 0.12)');
+      fGrad.addColorStop(1, 'rgba(103, 232, 249, 0.02)');
+
+      ctx.save();
+      ctx.lineTo(w - padX, baseLineY);
+      ctx.lineTo(padX, baseLineY);
+      ctx.closePath();
+      ctx.fillStyle = fGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Crisp glowing white F-distribution curve
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(3.5, Math.min(w, h) * 0.0085);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
+      ctx.shadowBlur = 18 + 6 * Math.sin(time * 3.2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /**
+     * ============================================================================
+     * DETERMINISTIC SCATTER DATA & RAINBOW PULSING SCATTER PLOTS (Slides 6–9)
+     * ============================================================================
+     */
+
+    // Deterministic pseudo-random generator so points never jitter randomly
+    function mulberry32(seed) {
+      return function () {
+        let t = (seed += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Box-Muller normal random from seeded PRNG
+    function seededNormal(rng) {
+      let u = 0, v = 0;
+      while (u === 0) u = rng();
+      while (v === 0) v = rng();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    // OLS Linear Regression helper: returns { slope, intercept }
+    function computeOLS(points) {
+      const n = points.length;
+      let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+      for (const p of points) {
+        sumX += p.x;
+        sumY += p.y;
+        sumXY += p.x * p.y;
+        sumXX += p.x * p.x;
+      }
+      const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+      const intercept = (sumY - slope * sumX) / n;
+      return { slope, intercept };
+    }
+
+    // Enforce exact target slope & intercept by centering residuals
+    function generateExactLinearDataset(seed, count, targetSlope, targetIntercept, noiseStd) {
+      const rng = mulberry32(seed);
+      const raw = [];
+      for (let i = 0; i < count; i++) {
+        const x = 0.08 + (i / (count - 1)) * 0.84 + (rng() - 0.5) * 0.025;
+        const eps = seededNormal(rng) * noiseStd;
+        raw.push({ x, eps });
+      }
+      // Adjust residuals so OLS on (x, targetIntercept + targetSlope * x + epsAdj) equals targetSlope & targetIntercept exactly
+      const olsEps = computeOLS(raw.map(r => ({ x: r.x, y: r.eps })));
+      return raw.map((r, idx) => {
+        const cleanEps = r.eps - (olsEps.intercept + olsEps.slope * r.x);
+        const y = Math.min(0.94, Math.max(0.06, targetIntercept + targetSlope * r.x + cleanEps));
+        return { x: r.x, y, phase: idx * 0.27 };
+      });
+    }
+
+    // Slide 6 Datasets: Positive, Negative, No Association
+    const dataAssocPos = generateExactLinearDataset(101, 36, 0.72, 0.14, 0.065);
+    const dataAssocNeg = generateExactLinearDataset(202, 36, -0.72, 0.86, 0.065);
+    const dataAssocNone = generateExactLinearDataset(303, 38, 0.0, 0.50, 0.19);
+
+    // Slide 7 Datasets: Clearly Linear vs Clearly Curved
+    const dataTrendLinear = generateExactLinearDataset(404, 40, 0.74, 0.13, 0.048);
+    const dataTrendCurved = (() => {
+      const rng = mulberry32(505);
+      const pts = [];
+      for (let i = 0; i < 42; i++) {
+        const x = 0.08 + (i / 41) * 0.84;
+        // Smooth U-shaped parabola: y = 2.65 * (x - 0.5)^2 + 0.18
+        const curveY = 2.65 * Math.pow(x - 0.5, 2) + 0.18;
+        const y = Math.min(0.93, Math.max(0.08, curveY + seededNormal(rng) * 0.038));
+        pts.push({ x, y, phase: i * 0.25 });
+      }
+      return pts;
+    })();
+
+    // Slide 8 Datasets: Same Line of Best Fit (slope = 0.62, intercept = 0.19), increasing scatter
+    const dataVarLow = generateExactLinearDataset(601, 38, 0.62, 0.19, 0.024);
+    const dataVarMed = generateExactLinearDataset(602, 38, 0.62, 0.19, 0.085);
+    const dataVarHigh = generateExactLinearDataset(603, 38, 0.62, 0.19, 0.175);
+
+    // Slide 9 Dataset: Prediction Interval containing ~95% (43 of 45 points inside parallel bounds)
+    const predDataset = (() => {
+      const rng = mulberry32(909);
+      const slope = 0.64;
+      const intercept = 0.18;
+      const margin = 0.135; // parallel +/- margin of error
+      const total = 45;
+      const pts = [];
+
+      for (let i = 0; i < total; i++) {
+        const x = 0.08 + (i / (total - 1)) * 0.84;
+        const yHat = intercept + slope * x;
+        let offset;
+        if (i === 11) {
+          // 1 point clearly above upper PI bound
+          offset = margin + 0.048;
+        } else if (i === 33) {
+          // 1 point clearly below lower PI bound
+          offset = -(margin + 0.052);
+        } else {
+          // 43 of 45 points (~95.6%) distributed smoothly inside the interval
+          const rawN = seededNormal(rng) * (margin * 0.48);
+          offset = Math.max(-margin * 0.88, Math.min(margin * 0.88, rawN));
+        }
+        pts.push({
+          x,
+          y: yHat + offset,
+          phase: i * 0.22
+        });
+      }
+
+      return { points: pts, slope, intercept, margin };
+    })();
+
+    // Generic Scatter Plot Renderer (Basic L-shaped axes, NO labels, NO ticks, rainbow pulsing points)
+    function drawScatterPlot(canvasId, points, options, time) {
+      const canvas = document.getElementById(canvasId);
+      const res = setupCanvas(canvas);
+      if (!res) return;
+      const { ctx, w, h } = res;
+      ctx.clearRect(0, 0, w, h);
+
+      const padLeft = Math.max(24, w * 0.09);
+      const padRight = Math.max(20, w * 0.07);
+      const padTop = Math.max(20, h * 0.08);
+      const padBottom = Math.max(24, h * 0.10);
+
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+
+      const toPxX = (x) => padLeft + x * plotW;
+      const toPxY = (y) => padTop + (1 - y) * plotH;
+
+      // 1. Prediction Interval Shading & Parallel Bounds (if enabled on Slide 9)
+      if (options.predictionInterval) {
+        const { slope, intercept, margin } = options.predictionInterval;
+        const x0 = 0.04;
+        const x1 = 0.96;
+
+        const y0Center = intercept + slope * x0;
+        const y1Center = intercept + slope * x1;
+
+        const y0Upper = y0Center + margin;
+        const y1Upper = y1Center + margin;
+        const y0Lower = y0Center - margin;
+        const y1Lower = y1Center - margin;
+
+        // Translucent glowing ribbon between upper and lower bounds
+        ctx.save();
+        const bandGrad = ctx.createLinearGradient(toPxX(x0), 0, toPxX(x1), 0);
+        bandGrad.addColorStop(0, 'rgba(34, 211, 238, 0.16)');
+        bandGrad.addColorStop(0.5, 'rgba(232, 121, 249, 0.18)');
+        bandGrad.addColorStop(1, 'rgba(34, 211, 238, 0.16)');
+
+        ctx.beginPath();
+        ctx.moveTo(toPxX(x0), toPxY(y0Upper));
+        ctx.lineTo(toPxX(x1), toPxY(y1Upper));
+        ctx.lineTo(toPxX(x1), toPxY(y1Lower));
+        ctx.lineTo(toPxX(x0), toPxY(y0Lower));
+        ctx.closePath();
+        ctx.fillStyle = bandGrad;
+        ctx.fill();
+
+        // Parallel Upper & Lower Prediction Interval Lines
+        ctx.strokeStyle = 'rgba(103, 232, 249, 0.85)';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([7, 6]);
+        ctx.shadowColor = 'rgba(34, 211, 238, 0.6)';
+        ctx.shadowBlur = 10;
+
+        ctx.beginPath();
+        ctx.moveTo(toPxX(x0), toPxY(y0Upper));
+        ctx.lineTo(toPxX(x1), toPxY(y1Upper));
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(toPxX(x0), toPxY(y0Lower));
+        ctx.lineTo(toPxX(x1), toPxY(y1Lower));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Basic L-shaped Axes (No ticks, no labels)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'square';
+      ctx.beginPath();
+      ctx.moveTo(padLeft, padTop);
+      ctx.lineTo(padLeft, padTop + plotH);
+      ctx.lineTo(padLeft + plotW, padTop + plotH);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Line or Curve of Best Fit
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = options.large ? 3.2 : 2.6;
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.75)';
+      ctx.shadowBlur = 10;
+
+      if (options.curved) {
+        // Draw smooth parabolic curve of best fit: y = 2.65 * (x - 0.5)^2 + 0.18
+        ctx.beginPath();
+        const curveSteps = 90;
+        for (let i = 0; i <= curveSteps; i++) {
+          const xv = 0.05 + (i / curveSteps) * 0.90;
+          const yv = 2.65 * Math.pow(xv - 0.5, 2) + 0.18;
+          const px = toPxX(xv);
+          const py = toPxY(yv);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      } else {
+        const slope = options.fixedSlope !== undefined ? options.fixedSlope : computeOLS(points).slope;
+        const intercept = options.fixedIntercept !== undefined ? options.fixedIntercept : computeOLS(points).intercept;
+        const x0 = 0.04;
+        const x1 = 0.96;
+        ctx.beginPath();
+        ctx.moveTo(toPxX(x0), toPxY(intercept + slope * x0));
+        ctx.lineTo(toPxX(x1), toPxY(intercept + slope * x1));
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 4. Rainbow-Pulsing Scatter Points
+      const baseRadius = options.large ? 6.2 : Math.max(4.2, Math.min(plotW, plotH) * 0.022);
+      points.forEach((pt, idx) => {
+        const px = toPxX(pt.x);
+        const py = toPxY(pt.y);
+
+        // Smooth rainbow cycling across points + rhythmic pulse
+        const hue = (time * 95 + idx * 24 + pt.x * 160) % 360;
+        const pulse = 0.85 + 0.25 * Math.sin(time * 4.5 + pt.phase);
+        const r = baseRadius * pulse;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${hue}, 96%, 64%)`;
+        ctx.shadowColor = `hsl(${hue}, 100%, 60%)`;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+
+        // Crisp bright center highlight
+        ctx.beginPath();
+        ctx.arc(px, py, r * 0.38, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    /**
+     * ============================================================================
+     * MASTER ANIMATION LOOP
+     * ============================================================================
+     */
+    function animate(nowMs) {
+      const time = nowMs * 0.001;
+
+      // Always update subtle background sparkles
+      drawAmbientParticles(time);
+
+      // Render active slide canvases
+      if (currentSlide === 1) {
+        drawDiscoBall('discoBallSlide1', time, false);
+      } else if (currentSlide === 2) {
+        drawNormalSlide(time);
+      } else if (currentSlide === 3) {
+        drawTDistSlide(time);
+      } else if (currentSlide === 4) {
+        drawFDistSlide(time);
+      } else if (currentSlide === 5) {
+        drawDiscoBall('discoBallSlide5', time, false);
+      } else if (currentSlide === 6) {
+        drawScatterPlot('scatterAssocPos', dataAssocPos, {}, time);
+        drawScatterPlot('scatterAssocNeg', dataAssocNeg, {}, time);
+        drawScatterPlot('scatterAssocNone', dataAssocNone, {}, time);
+      } else if (currentSlide === 7) {
+        drawScatterPlot('scatterTrendLinear', dataTrendLinear, {}, time);
+        drawScatterPlot('scatterTrendCurved', dataTrendCurved, { curved: true }, time);
+      } else if (currentSlide === 8) {
+        const sharedLine = { fixedSlope: 0.62, fixedIntercept: 0.19 };
+        drawScatterPlot('scatterVarLow', dataVarLow, sharedLine, time);
+        drawScatterPlot('scatterVarMed', dataVarMed, sharedLine, time);
+        drawScatterPlot('scatterVarHigh', dataVarHigh, sharedLine, time);
+      } else if (currentSlide === 9) {
+        drawScatterPlot(
+          'scatterPredInterval',
+          predDataset.points,
+          {
+            large: true,
+            fixedSlope: predDataset.slope,
+            fixedIntercept: predDataset.intercept,
+            predictionInterval: {
+              slope: predDataset.slope,
+              intercept: predDataset.intercept,
+              margin: predDataset.margin
+            }
+          },
+          time
+        );
+      } else if (currentSlide === 11) {
+        drawDiscoBall('discoBallSlide11', time, true);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.onload = function () {
+      resizeAllCanvases();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
